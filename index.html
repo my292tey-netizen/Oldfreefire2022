@@ -3,8 +3,7 @@
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Fire Portal Demo</title>
-  <!-- Google Gaming Fonts -->
+  <title>Subscribe To Unlock</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&amp;family=Rajdhani:wght@600;700&amp;display=swap" rel="stylesheet">
@@ -16,154 +15,15 @@
         }
 
         body {
-            /* Deep radial gaming background */
             background: radial-gradient(circle at center, #1a0505 0%, #080202 50%, #000000 100%);
             color: #ffffff;
             font-family: 'Rajdhani', sans-serif;
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            padding: 60px 25px 30px 25px;
+            justify-content: center;
+            padding: 25px;
             overflow-x: hidden;
-        }
-
-        /* Ambient Glow behind the container */
-        .wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 440px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: filter 0.5s ease, opacity 0.5s ease;
-        }
-
-        /* Locked State: Dim & Blur main content */
-        .wrapper.locked {
-            filter: blur(6px) brightness(0.35);
-            pointer-events: none;
-            user-select: none;
-        }
-
-        .glow-overlay {
-            position: absolute;
-            width: 320px;
-            height: 320px;
-            background: radial-gradient(circle, rgba(255, 30, 30, 0.18) 0%, transparent 70%);
-            top: 40%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 0;
-            filter: blur(40px);
-            pointer-events: none;
-        }
-
-        /* Glowing Gaming Heading */
-        h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 22px;
-            font-weight: 900;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            line-height: 1.4;
-            margin-bottom: 30px;
-            color: #ffffff;
-            text-shadow: 
-                0 0 10px rgba(255, 30, 30, 0.8),
-                0 0 25px rgba(255, 0, 0, 0.5),
-                0 0 45px rgba(255, 0, 0, 0.3);
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Buttons Container */
-        .container {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* High-tech Red Glowing Rectangles */
-        .box {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px 22px;
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #ffffff;
-            text-decoration: none;
-            cursor: pointer;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #ff1a1a 0%, #b70000 60%, #6e0000 100%);
-            border: 1px solid rgba(255, 120, 120, 0.5);
-            box-shadow: 
-                0 4px 15px rgba(255, 0, 0, 0.3),
-                inset 0 1px 1px rgba(255, 255, 255, 0.4),
-                inset 0 -2px 5px rgba(0, 0, 0, 0.6);
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-            overflow: hidden;
-        }
-
-        .box::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 60%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transform: skewX(-25deg);
-            transition: left 0.6s ease;
-        }
-
-        .box:hover {
-            transform: translateY(-3px) scale(1.02);
-            background: linear-gradient(135deg, #ff3333 0%, #d40000 60%, #8a0000 100%);
-            border-color: #ff9999;
-            box-shadow: 
-                0 8px 25px rgba(255, 30, 30, 0.6),
-                0 0 15px rgba(255, 0, 0, 0.4),
-                inset 0 1px 2px rgba(255, 255, 255, 0.6);
-            color: #ffffff;
-        }
-
-        .box:hover::before {
-            left: 140%;
-        }
-
-        .box:active {
-            transform: translateY(1px) scale(0.98);
-            box-shadow: 0 3px 10px rgba(255, 0, 0, 0.4);
-        }
-
-        /* ================= LOCK OVERLAY STYLES ================= */
-        .lock-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            padding: 20px;
-            transition: opacity 0.4s ease;
-        }
-
-        .lock-overlay.hidden {
-            display: none;
         }
 
         .lock-card {
@@ -174,7 +34,7 @@
             width: 100%;
             max-width: 380px;
             text-align: center;
-            box-shadow: 
+            box-shadow:
                 0 0 30px rgba(255, 0, 0, 0.45),
                 inset 0 0 15px rgba(255, 0, 0, 0.2);
             animation: cardPulse 2.5s infinite alternate;
@@ -209,8 +69,8 @@
             line-height: 1.4;
         }
 
-        /* Glowing Subscribe Button */
-        .sub-btn {
+        .sub-btn,
+        .target-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -218,20 +78,22 @@
             width: 100%;
             padding: 15px 20px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
             color: #ffffff;
             text-decoration: none;
-            background: linear-gradient(90deg, #ff0000, #cc0000, #ff0000);
-            background-size: 200% auto;
-            border: 1.5px solid #ff8080;
             border-radius: 8px;
             cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .sub-btn {
+            background: linear-gradient(90deg, #ff0000, #cc0000, #ff0000);
+            border: 1.5px solid #ff8080;
             box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.4);
             animation: btnGlow 1.5s infinite alternate;
-            transition: transform 0.2s ease;
         }
 
         @keyframes btnGlow {
@@ -245,8 +107,31 @@
             }
         }
 
-        .sub-btn:active {
-            transform: scale(0.97);
+        .target-box {
+            display: none;
+            margin-top: 18px;
+        }
+
+        .target-box.unlocked {
+            display: block;
+        }
+
+        .target-btn {
+            background: linear-gradient(135deg, #00b84d 0%, #007a33 100%);
+            border: 1.5px solid #7affb2;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.45);
+        }
+
+        .target-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 28px rgba(0, 255, 102, 0.7);
+        }
+
+        .target-url {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #bbbbbb;
+            word-break: break-all;
         }
 
         .status-msg {
@@ -266,90 +151,81 @@
             color: #00ff66;
             text-shadow: 0 0 10px rgba(0, 255, 102, 0.6);
         }
+
+        .hidden {
+            display: none;
+        }
     </style>
  </head>
  <body>
 
-  <!-- Lock Overlay Popup -->
-  <div id="lockOverlay" class="lock-overlay">
-      <div class="lock-card">
-          <div class="lock-icon">🔒</div>
-          <div class="lock-title">Subscribe For Unlock</div>
-          <p class="lock-desc">Download links unlock karne ke liye hamare YouTube channel ko subscribe karein.</p>
-          
-          <a href="https://youtube.com/@pushpa-gamer0001?si=ON9wkge0wpyPEyiq" target="_blank" rel="noopener noreferrer" id="subBtn" class="sub-btn">
-              ▶ SUBSCRIBE
-          </a>
+  <div class="lock-card">
+   <div id="lockIcon" class="lock-icon">🔒</div>
+   <div id="lockTitle" class="lock-title">Subscribe For Unlock</div>
+   <p id="lockDesc" class="lock-desc">Link unlock karne ke liye hamare YouTube channel ko subscribe karein.</p>
 
-          <div id="statusMsg" class="status-msg"></div>
-      </div>
-  </div>
+   <a href="https://youtube.com/@pushpa-gamer0001?si=ON9wkge0wpyPEyiq" target="_blank" rel="noopener noreferrer" id="subBtn" class="sub-btn">
+    ▶ SUBSCRIBE
+   </a>
 
-  <!-- Main Portal Content -->
-  <div id="mainWrapper" class="wrapper locked">
-   <!-- Ambient Light Effect -->
-   <div class="glow-overlay"></div>
-   <!-- Heading -->
-   <h1>Free Fire 2022 Indian Server Download</h1>
-   <!-- Action Buttons -->
-   <div class="container">
-    <a href="https://vplink.in/XTFh" target="_blank" rel="noopener noreferrer" class="box"> 32 Bit Free Fire 2022 APK </a>
-    <a href="https://vplink.in/rKhqo?fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQPNTY3MDY3MzQzMzUyNDI3AAGnM8dkun66N4atrMsNsychSMEx2Jq_jjUIQSKRkZUDkfsj48PlCMkHbCjquhc_aem_naxayYw2a9ezg2X60fYBfw&amp;dkey=vl980j96ia6&amp;r=784" target="_blank" rel="noopener noreferrer" class="box"> 64 Bit Free Fire 2022 APK </a>
-    <a href="https://sub4unlock.com/S/X78mn" target="_blank" rel="noopener noreferrer" class="box"> Key Registration </a>
-    <a href="https://sub4unlock.com/S/X78mn" target="_blank" rel="noopener noreferrer" class="box"> Account Registration </a>
+   <div id="statusMsg" class="status-msg"></div>
+
+   <div id="targetBox" class="target-box">
+    <a href="https://register.samosasmobiles.dpdns.org/register" target="_blank" rel="noopener noreferrer" id="targetBtn" class="target-btn">
+     OPEN REGISTER LINK
+    </a>
+    <div class="target-url">https://register.samosasmobiles.dpdns.org/register</div>
    </div>
   </div>
 
   <script>
-      const lockOverlay = document.getElementById('lockOverlay');
-      const mainWrapper = document.getElementById('mainWrapper');
+      const lockIcon = document.getElementById('lockIcon');
+      const lockTitle = document.getElementById('lockTitle');
+      const lockDesc = document.getElementById('lockDesc');
       const subBtn = document.getElementById('subBtn');
       const statusMsg = document.getElementById('statusMsg');
+      const targetBox = document.getElementById('targetBox');
+
+      const UNLOCK_LINK = 'https://register.samosasmobiles.dpdns.org/register';
 
       let clickedChannel = false;
       let clickTimestamp = 0;
 
-      // Aaj ki date nikalne ka function (YYYY-MM-DD format)
       function getTodayDate() {
           const today = new Date();
           return today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate();
       }
 
-      // Page load hote hi check karein ki aaj ke din pehle hi unlock ho chuka hai ya nahi
+      function revealLink() {
+          subBtn.classList.add('hidden');
+          lockIcon.innerText = '🔓';
+          lockTitle.innerText = 'Link Unlocked';
+          lockDesc.innerText = 'Neeche diye gaye button se link open karein.';
+          statusMsg.className = 'status-msg status-success';
+          statusMsg.innerText = '✅ Link unlocked!';
+          targetBox.classList.add('unlocked');
+          localStorage.setItem('samosa_reg_unlocked_date', getTodayDate());
+      }
+
       window.addEventListener('DOMContentLoaded', () => {
-          const savedUnlockDate = localStorage.getItem('ff_portal_unlocked_date');
-          if (savedUnlockDate === getTodayDate()) {
-              unlockWebsite();
+          if (localStorage.getItem('samosa_reg_unlocked_date') === getTodayDate()) {
+              revealLink();
           }
       });
 
-      // Website ko unlock karne ka function
-      function unlockWebsite() {
-          lockOverlay.classList.add('hidden');
-          mainWrapper.classList.remove('locked');
-          localStorage.setItem('ff_portal_unlocked_date', getTodayDate());
-      }
-
-      // Subscribe button click hone par channel link open hoga aur return flag set hoga
       subBtn.addEventListener('click', () => {
           clickedChannel = true;
           clickTimestamp = Date.now();
           statusMsg.className = 'status-msg status-checking';
-          statusMsg.innerText = 'Please Youtube Channel Ko SUBSCRIBE KARDO!!.';
+          statusMsg.innerText = 'Channel subscribe karke wapas aayein...';
       });
 
-      // Jab user YouTube se wapas website par aaye
       function handleReturnToSite() {
           if (!clickedChannel) return;
           if ((Date.now() - clickTimestamp) < 1000) return;
 
           clickedChannel = false;
-          statusMsg.className = 'status-msg status-success';
-          statusMsg.innerText = '✅ Unlocking links...';
-
-          setTimeout(() => {
-              unlockWebsite();
-          }, 250);
+          revealLink();
       }
 
       document.addEventListener('visibilitychange', () => {
