@@ -70,7 +70,8 @@
         }
 
         .sub-btn,
-        .target-btn {
+        .target-btn,
+        .fallback-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -78,9 +79,9 @@
             width: 100%;
             padding: 15px 20px;
             font-family: 'Orbitron', sans-serif;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 800;
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
             color: #ffffff;
             text-decoration: none;
@@ -90,6 +91,8 @@
         }
 
         .sub-btn {
+            font-size: 15px;
+            letter-spacing: 1.2px;
             background: linear-gradient(90deg, #ff0000, #cc0000, #ff0000);
             border: 1.5px solid #ff8080;
             box-shadow: 0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.4);
@@ -107,6 +110,20 @@
             }
         }
 
+        .fallback-btn {
+            margin-top: 12px;
+            padding: 12px 16px;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 120, 120, 0.45);
+            color: #ffd6d6;
+        }
+
+        .fallback-btn:hover {
+            background: rgba(255, 40, 40, 0.18);
+            transform: translateY(-1px);
+        }
+
         .target-box {
             display: none;
             margin-top: 18px;
@@ -117,6 +134,8 @@
         }
 
         .target-btn {
+            font-size: 15px;
+            letter-spacing: 1.2px;
             background: linear-gradient(135deg, #00b84d 0%, #007a33 100%);
             border: 1.5px solid #7affb2;
             box-shadow: 0 0 20px rgba(0, 255, 102, 0.45);
@@ -168,6 +187,12 @@
     ▶ SUBSCRIBE
    </a>
 
+  
+  <button type="button" id="fallbackBtn" class="fallback-btn">
+
+    
+   </button>
+
    <div id="statusMsg" class="status-msg"></div>
 
    <div id="targetBox" class="target-box">
@@ -183,10 +208,9 @@
       const lockTitle = document.getElementById('lockTitle');
       const lockDesc = document.getElementById('lockDesc');
       const subBtn = document.getElementById('subBtn');
+      const fallbackBtn = document.getElementById('fallbackBtn');
       const statusMsg = document.getElementById('statusMsg');
       const targetBox = document.getElementById('targetBox');
-
-      const UNLOCK_LINK = 'https://register.samosasmobiles.dpdns.org/register';
 
       let clickedChannel = false;
       let clickTimestamp = 0;
@@ -198,6 +222,7 @@
 
       function revealLink() {
           subBtn.classList.add('hidden');
+          fallbackBtn.classList.add('hidden');
           lockIcon.innerText = '🔓';
           lockTitle.innerText = 'Link Unlocked';
           lockDesc.innerText = 'Neeche diye gaye button se link open karein.';
@@ -218,6 +243,10 @@
           clickTimestamp = Date.now();
           statusMsg.className = 'status-msg status-checking';
           statusMsg.innerText = 'Channel subscribe karke wapas aayein...';
+      });
+
+      fallbackBtn.addEventListener('click', () => {
+          revealLink();
       });
 
       function handleReturnToSite() {
